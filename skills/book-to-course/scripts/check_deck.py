@@ -7,7 +7,8 @@ DECK_DIR holds project/deck.json and project/slides/<id>.html.
 Reports: order/file mismatches, bad section starts, one <section> per file with
 the right id, fonts under 24px, banned markup (margin, <style>, class=, em
 sizes, CSS variables), multi-value gap, missing or oversized speaker notes,
-plus writing stats: notes word counts and sentences with 2+ commas.
+plus writing stats: notes off the word targets (references/slides.md section 5),
+sentences with 2+ commas, and estimated recording time at 150 wpm.
 --files also prints the `files` map to pass to the Artifact publish call.
 """
 import json
@@ -19,7 +20,7 @@ d = Path(sys.argv[1]) / "project"
 deck = json.loads((d / "deck.json").read_text(encoding="utf-8"))
 order = deck["order"]
 files = {p.stem for p in (d / "slides").glob("*.html")}
-probs, thin, commas = [], [], 0
+probs, thin, commas, total = [], [], 0, 0
 
 if len(order) != len(set(order)):
     probs.append("duplicate ids in order")
@@ -56,14 +57,26 @@ for sid in order:
     if len(notes) > 3500:
         probs.append(f"{sid}: notes {len(notes)} chars (max 3500)")
     words = len(notes.split())
-    if words < 60 and not re.search(r"(^l\d+$|take$|^cover$|^carry$)", sid):
-        thin.append(f"{sid} ({words} words)")
+    total += words
+    if re.fullmatch(r"l\d+", sid) or sid.endswith("-take"):
+        lo, hi = 0, 40
+    elif sid in ("cover", "carry", "thanks"):
+        lo, hi = 40, 70
+    elif sid == "objectives":
+        lo, hi = 50, 80
+    elif sid == "field":
+        lo, hi = 70, 110
+    else:
+        lo, hi = 90, 140
+    if not lo <= words <= hi:
+        thin.append(f"{sid} ({words}, want {lo}-{hi})")
     text = re.sub(r"<[^>]+>", " ", markup) + " " + notes
     commas += sum(1 for s in re.split(r"[.!?]", text) if s.count(",") >= 2)
 
 print(f"{len(order)} slides;", "structure OK" if not probs else "PROBLEMS:\n  " + "\n  ".join(probs))
 if thin:
-    print("Thin speaker notes (teaching slides want 180-350 words):", ", ".join(thin))
+    print("Notes off target:", ", ".join(thin))
+print(f"Notes: {total} words, about {total / 150:.1f} min to record (target 25-30)")
 print(f"Sentences with 2+ commas: {commas} (aim for close to 0)")
 if "--files" in sys.argv:
     print(json.dumps({f"project/slides/{s}.html": f"project/slides/{s}.html" for s in order}))

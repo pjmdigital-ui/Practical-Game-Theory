@@ -113,15 +113,25 @@ Ids: lowercase `[a-z0-9-]`, unique, e.g. `l2-payoffs`, `l2-example-2`, `l2-take`
 
 Plain text in the `<aside>`, the last child of the section. Hard limit 3,500 characters.
 
-- **Teaching, statement, example, research, tool, practice and mistakes slides: 180–350 words.** Cover in order:
-  1. The point, plainly, in one or two sentences.
-  2. Context: why it's true and how it works, from the book.
-  3. An example or story from the book, told concretely.
-  4. A question for the viewer, or the common misunderstanding.
-  5. A one-line transition to the next slide.
-- Dividers and takeaways: 2–4 sentences. Cover and closing: 60–120 words.
+**Default length: a deck records in 25–30 minutes** (total note words ÷ 150 wpm, about 4,300 words for a 50-slide deck). The first course was written at 180–350 words a slide and ran over an hour per deck. The author had every deck cut to these targets, so write to them from the first draft:
+
+| Slide | Words |
+|---|---|
+| Teaching, statement, example, drill, research, terms, tool, practice, mistakes | 90–140 |
+| Objectives | 50–80 |
+| Lesson dividers and takeaways | 1–2 sentences, 40 max |
+| Cover and closing | 40–70 |
+| Field assignment ("This week's practice") | 70–110 |
+
+A teaching note covers, in order:
+1. The point, plainly.
+2. The single most useful piece of context or the book's example.
+3. One question for the viewer OR the common misunderstanding. Not both.
+4. A short lead-in to the next slide.
+
 - First person, warm, direct, conversational. It's what the author says on camera. Expand the slide; don't read it.
-- Same comma rules as the slides.
+- Same comma rules as the slides. No em dashes.
+- If the author asks for longer, fuller talk tracks, go up to 180–350 words. If existing decks run long, use the `trim-speaker-notes` skill.
 
 ## 6. Workflow
 
@@ -131,13 +141,18 @@ Plain text in the `<aside>`, the last child of the section. Hard limit 3,500 cha
    - this file's path, the reference deck path and the finished Module 0 path,
    - the module file and the book chapter's line range,
    - its output folder, and the instruction to write each slide with Write/Edit (no generator scripts), run `check_deck.py` and fix what it reports, and NOT publish or use the Artifact tool.
-4. **Check every deck** with `python3 <skill>/scripts/check_deck.py decks/mNN`. Structure must be OK. Thin notes and comma counts should be near zero.
+4. **Check every deck** with `python3 <skill>/scripts/check_deck.py decks/mNN`. Structure must be OK. Notes off target and comma counts should be near zero. It prints the estimated recording time.
 5. **Rebrand** each deck: `python3 <skill>/scripts/rebrand_deck.py decks/mNN project.json`. Re-run the check.
 6. **Publish.** Do the quickstart once (`Artifact action:"quickstart" intent:"slides"`) to get the Slides `type_url`. Then for each deck:
    - Create: `Artifact publish` with `type_url`, `title: "Brand — Module N: Title"`, `auto_open: "after_first_write"`. Note the returned `url`.
    - Fill: `Artifact publish` with that `url`, `root: decks/mNN`, `file_path: decks/mNN/project/deck.json`, and `files` from `check_deck.py decks/mNN --files`.
    - To update later, publish the same way to the same `url`.
 7. **Save the sources** in the repo (e.g. `course/slides/mNN/`) with a README table linking every deck, and commit.
+8. **Hub page ("all the slides in one place").** Don't merge decks into one giant deck; separate decks keep each recording session manageable. Instead build one page that links them all, grouped by the book's parts, with each module's question, slide count, recording minutes, an "Open deck" button and a "Mark recorded" toggle (saved in the browser only):
+   - Write `hub.json` (parts and deck urls; format in the script's docstring).
+   - `python3 <skill>/scripts/build_hub.py project.json course/slides hub.json <scratchpad>/hub/<slug>-decks.html`
+   - Publish it as its own Artifact (icon `slides`), copy it to `course/slides/index.html`, link it from the slides README. Offer to pin it.
+   - Tell the user the page is private like the decks, so anyone they share it with needs deck access too.
 
 ## 7. Gotchas
 
