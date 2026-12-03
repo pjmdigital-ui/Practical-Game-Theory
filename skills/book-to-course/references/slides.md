@@ -29,7 +29,7 @@ These come from the author's review of the first course. Apply them from the fir
 - A slide that is only a headline gets a supporting element: 2–4 cards or rows, a "Why it matters" line, a mini-example or a question for the viewer.
 - Example slides show three labeled parts: **The situation / What happened / The lesson**.
 - If a slide gets crowded, split it into two. Never shrink text below the scale.
-- Decks land around 45–55 slides per module.
+- Decks land around 40–55 slides per module (25–45 when built straight from a book chapter; size by chapter length, see `chapter-decks.md`).
 
 **Accuracy.** Use the book's examples and wording. Never invent studies, numbers, names, dates or quotes.
 
@@ -113,13 +113,25 @@ Ids: lowercase `[a-z0-9-]`, unique, e.g. `l2-payoffs`, `l2-example-2`, `l2-take`
 
 Plain text in the `<aside>`, the last child of the section. Hard limit 3,500 characters.
 
-- **Teaching, statement, example, research, tool, practice and mistakes slides: 180–350 words.** Cover in order:
-  1. The point, plainly, in one or two sentences.
-  2. Context: why it's true and how it works, from the book.
-  3. An example or story from the book, told concretely.
-  4. A question for the viewer, or the common misunderstanding.
-  5. A one-line transition to the next slide.
-- Dividers and takeaways: 2–4 sentences. Cover and closing: 60–120 words.
+The author records every deck. Long notes made each deck take close to an hour, which was too long. The standing target is **25–30 minutes per deck** (about 150 spoken words a minute). Write to these lengths from the first draft:
+
+| Slide | Notes |
+|---|---|
+| Teaching, statement, example, research, drill, terms, tool, practice, practice-answer, mistakes, perception, part slides | **90–140 words** (about 1 minute) |
+| Objectives | 50–80 words |
+| Lesson dividers and takeaways | 1–2 sentences, 40 words max |
+| Cover and closing question | 40–70 words |
+| Field / "this week's practice" | 70–110 words |
+
+A 40-slide deck lands around 4,000–4,500 words of notes. Don't pad a short deck to reach 25 minutes.
+
+Each teaching note covers, in order:
+  1. The point, plainly.
+  2. The single most useful piece of context, or the book's example (keep the example when there is one).
+  3. One question for the viewer OR the common misunderstanding (not both).
+  4. A few words of transition to the next slide.
+
+If the author asks for a different length, change the table, not the four parts. To shorten notes on decks that are already published, follow `revise-decks.md`.
 - First person, warm, direct, conversational. It's what the author says on camera. Expand the slide; don't read it.
 - Same comma rules as the slides.
 
@@ -140,6 +152,12 @@ Plain text in the `<aside>`, the last child of the section. Hard limit 3,500 cha
 7. **Save the sources** in the repo (e.g. `course/slides/mNN/`) with a README table linking every deck, and commit.
 
 ## 7. Gotchas
+
+- **Read before you publish to a deck you didn't just write.** A publish to a deck this conversation hasn't read is refused, and the author may have edited slides in the app. Read the live files (`Artifact action:"read"` with `paths`, `out_dir`), make your edit on that copy, then publish only the changed files.
+- **The publish `root` must be under the current working directory or scratchpad.** If the session's scratchpad path changes, copy the deck folders into the new scratchpad before publishing.
+- **Creating a deck returns a very long result.** For many decks, let one or two subagents create and fill them and report back a table of links.
+- **Render before you show.** Run `scripts/fitcheck.js` on every deck (it flags anything past the footer line or off the right edge). `check_deck.py` alone doesn't catch overflow.
+- **No ✓ ✗ ★ symbols.** They fall back to a system font. Write "Do:" / "Don't:".
 
 - **"I can't see the play button."** In present mode the editor toolbar (and the Present button) is hidden. Press Esc to leave the show. Present starts from the selected slide, so select the cover first.
 - A deck may move to a newer release of the Slides viewer the first time it's opened. The toolbar can look slightly different. That's expected.
