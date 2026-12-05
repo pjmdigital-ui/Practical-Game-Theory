@@ -70,3 +70,11 @@ When done, give me a table: deck, total note words before → after, and estimat
 ## Renaming a chapter
 
 Change it in the book heading, the deck `title` in `deck.json`, the cover sub-line, every footer of that deck, and the "Next: Chapter N — …" footer on the previous deck's closing slide. Then hand the author the updated schedule lines.
+
+## Exporting every deck as one recording script
+
+When the author wants all decks in one file (for example a Google Doc to record from):
+1. Download the live decks, read-only: per deck, read `project/deck.json`, then every `project/slides/<id>.html` in `order`, into `<scratchpad>/live/chNN/`. Parallel helpers work well; each reports only slide counts.
+2. Run `scripts/decks_to_doc.py` on that folder. Decks sort by folder name, so name them in teaching order.
+3. Check the document has one heading per deck, one entry per slide, and sensible minutes per deck.
+4. Upload the .docx with the Drive create tool (it converts to a Google Doc) and confirm the content arrived with a search for a phrase from a late deck.
