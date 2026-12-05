@@ -59,6 +59,7 @@ Tools: `pandoc`, `pip install weasyprint python-docx`, and optionally LibreOffic
 | `NODE_PATH=$(npm root -g) node scripts/fitcheck.js DECK_DIR [SHOT_DIR]` | Render each slide; report text that overflows into the footer or off the edge |
 | `scripts/corrections_template.py` | Copy and fill: reviewed (old, new) book corrections that must each match once |
 | `python3 -I scripts/decks_to_doc.py DECKS_DIR OUT.docx "Title" "Subtitle"` | Combine downloaded decks (`chNN/project/...`) into one recording script: each slide's on-screen text, then its speaker notes, plus minutes per deck. Upload the .docx to Google Drive to get a Google Doc. |
+| `node scripts/render_slides.js` + `python3 -I scripts/slides_to_pptx.py` | Render every slide and combine them into one designed PowerPoint with speaker notes (see `revise-decks.md`) |
 | `scripts/make_reference_docx.py`, `scripts/update_docx_toc.py` | Used by build_book.py |
 
 `references/example_clean_manuscript.py` (cleaning) and `references/example_pdf_to_md.py` (designed PDF → Markdown by font size) are examples to adapt, not general tools.

@@ -78,3 +78,11 @@ When the author wants all decks in one file (for example a Google Doc to record 
 2. Run `scripts/decks_to_doc.py` on that folder. Decks sort by folder name, so name them in teaching order.
 3. Check the document has one heading per deck, one entry per slide, and sensible minutes per deck.
 4. Upload the .docx with the Drive create tool (it converts to a Google Doc) and confirm the content arrived with a search for a phrase from a late deck.
+
+## Exporting every deck as one designed slide file
+
+When the author wants the actual designed slides in one file:
+1. Download the live decks as above.
+2. `NODE_PATH=$(npm root -g) node scripts/render_slides.js DECKS_DIR IMAGES_DIR` renders every slide to a 1920x1080 JPEG (fonts load from Google Fonts). Spot-check a few images against the live decks.
+3. `python3 -I scripts/slides_to_pptx.py DECKS_DIR IMAGES_DIR OUT.pptx` builds one PowerPoint: each slide is a full-bleed image and keeps its speaker notes. Text on the slides isn't editable; the live decks stay the editable version.
+4. A full course runs to tens of MB. Drive uploads from a session are capped at about 10 MB, so send the file to the author directly, or split it per chapter if they want it in Drive.
